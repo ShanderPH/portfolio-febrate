@@ -6,7 +6,7 @@ Portfólio profissional de engenharia de software, integrações, automação e 
 
 - Next.js 16 (App Router) e React 19
 - TypeScript e Tailwind CSS 4
-- Framer Motion com suporte a `prefers-reduced-motion`
+- Framer Motion e animações CSS ligadas à rolagem com suporte a `prefers-reduced-motion`
 - Internacionalização: português, inglês e espanhol
 - Deploy e prévias na Vercel
 
@@ -20,7 +20,7 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-Abra [localhost:3000/pt-BR](http://localhost:3000/pt-BR). Use Node.js 24 conforme `.nvmrc` e `engines`; o runtime remoto deve ser conferido no gate de publicação. A direção **Matéria em transformação** foi aprovada e aplicada localmente em 02/11/2026.
+Abra [localhost:3000/pt-BR](http://localhost:3000/pt-BR). Use Node.js 24 conforme `.nvmrc` e `engines`; o runtime remoto deve ser conferido no gate de publicação. A direção **Matéria em transformação** foi aprovada em 02/11/2026. A [evolução local de 16/12](docs/modernization/materia-motion.md) documenta a nova apresentação, o índice de projetos e os critérios de movimento.
 
 ## Estrutura principal
 

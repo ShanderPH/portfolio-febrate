@@ -7,7 +7,7 @@ import { featuredProjectIds } from '@/lib/portfolio/featured-projects';
 type Dictionary = (typeof dictionaries)['pt-BR'];
 export function ConceptHero({ concept, dictionary, projects }: { concept: string; dictionary: Dictionary; projects: ProjectData[] }) {
   const { hero } = dictionary.home;
-  if (concept === 'matter') return <><HeroNarrative hero={hero} /><HeroMarquee items={hero.marqueeItems} pauseLabel={hero.pause} resumeLabel={hero.resume} /></>;
+  if (concept === 'matter') return <><HeroNarrative hero={hero} role={dictionary.home.about.label} location={dictionary.common.footer.location} /><HeroMarquee items={hero.marqueeItems} pauseLabel={hero.pause} resumeLabel={hero.resume} /></>;
   return <section id="author-home" tabIndex={-1} className={`author-concept-hero author-concept-hero--${concept}`}>
     <div className="author-concept-intro"><p className="author-label">Felipe Braat · Febrate</p><h1>{hero.lines.intro}</h1>
       <p className="author-concept-statement">{hero.lines.notJust}<br/>{hero.lines.problemSolver}</p>
