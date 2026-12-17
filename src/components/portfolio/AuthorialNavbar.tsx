@@ -1,22 +1,24 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { type ReactNode, useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
 import { LocaleLink } from '@/components/i18n/LocaleLink';
 import { languages, type Locale } from '@/lib/i18n/settings';
 import { motionTokens } from '@/lib/portfolio/motion';
 
-export function AuthorialNavbar({ locale, path, labels }: {
+export type Navigation = {
   locale: Locale; path: string;
   labels: { home: string; about: string; projects: string; contact: string; open: string; skip: string };
-}) {
+};
+
+export function AuthorialNavbar({ locale, path, labels, children }: Navigation & { children: ReactNode }) {
   const reduced = useReducedMotion();
   const { scrollY } = useScroll();
   // Restore the original geometry; Motion alone owns these properties.
-  const width = useTransform(scrollY, [0, motionTokens.headerDistance], ['100%', '56rem']);
+  const width = useTransform(scrollY, [0, motionTokens.headerDistance], ['calc(100% + 0rem)', 'calc(0% + 56rem)']);
   const radius = useTransform(scrollY, [0, motionTokens.headerDistance], [0, 48]);
   const top = useTransform(scrollY, [0, motionTokens.headerDistance], [0, 16]);
-  const padding = useTransform(scrollY, [0, motionTokens.headerDistance], [24, 12]);
+  const padding = useTransform(scrollY, [0, motionTokens.headerDistance], [18, 10]);
   const menu = useRef<HTMLDetailsElement>(null);
   const [active, setActive] = useState('author-home');
   const links = [
@@ -83,6 +85,7 @@ export function AuthorialNavbar({ locale, path, labels }: {
         <nav className="author-desktop-nav" aria-label={labels.open}>{navLinks}</nav>
         <div className="author-languages" aria-label="Idioma / Language">
           {languages.map(language => <LocaleLink key={language} locale={language} current={locale} path={path} />)}
+          {children}
         </div>
         <details className="author-menu" ref={menu}>
           <summary aria-label={labels.open}><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5"><path d="M4 8h16M4 16h16"/></svg></summary>

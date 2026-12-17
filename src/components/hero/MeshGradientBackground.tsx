@@ -16,7 +16,7 @@ export function MeshGradientBackground({ className = '' }: { className?: string 
   const ref = useRef<HTMLDivElement>(null);
   const [enabled, setEnabled] = useState(false);
   useEffect(() => {
-    const media = matchMedia('(min-width: 1024px) and (prefers-reduced-motion: no-preference) and (pointer: fine)');
+    const media = matchMedia('(min-width: 1024px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) and (pointer: fine)');
     let visible = false;
     const update = () => setEnabled(media.matches && visible && document.visibilityState === 'visible');
     const observer = new IntersectionObserver(entries => {
@@ -31,7 +31,7 @@ export function MeshGradientBackground({ className = '' }: { className?: string 
   return <div ref={ref} aria-hidden="true" className={`absolute inset-0 ${className}`}
     style={{ background: 'radial-gradient(ellipse at 25% 25%, #d4c4a8, #a08060 55%, #6b5b45)', pointerEvents: 'none' }}>
     {enabled && <ShaderBoundary><Suspense fallback={null}>
-      <MeshGradient style={{ width: '100%', height: '100%' }} maxPixelCount={650000} colors={colors}
+      <MeshGradient style={{ width: '100%', height: '100%' }} maxPixelCount={340000} colors={colors}
         distortion={0.6} swirl={0.5} grainMixer={0} grainOverlay={0} speed={0.2} offsetX={0.1} />
     </Suspense></ShaderBoundary>}
   </div>;

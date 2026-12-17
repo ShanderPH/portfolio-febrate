@@ -1,4 +1,5 @@
 {
+  "filterLabel": "Filtrar proyectos por categoría",
   "filters": { "all": "Todos", "product": "Productos", "platform": "Plataformas", "automation": "Automatización" },
   "sectionLabel": "Proyectos",
   "title": "Lo que construyo",

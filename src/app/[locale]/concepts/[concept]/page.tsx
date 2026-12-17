@@ -3,7 +3,6 @@ import { isLocale } from '@/lib/i18n/navigation';
 import { dictionaries } from '@/lib/portfolio/dictionaries';
 import { getProjects } from '@/lib/projects';
 import { AuthorialShell } from '@/components/portfolio/AuthorialShell';
-import { AuthorialNavbar } from '@/components/portfolio/AuthorialNavbar';
 import { AuthorialContent } from '@/components/portfolio/AuthorialContent';
 import { ConceptHero } from '@/components/portfolio/ConceptHero';
 
@@ -13,9 +12,8 @@ export default async function Concept({ params }: { params: Promise<{ locale: st
   const dictionary = dictionaries[locale];
   const projects = await getProjects();
   const { nav, accessibility } = dictionary.common;
-  return <AuthorialShell concept={concept} themeLabel={dictionary.common.theme.toggle}>
-    <AuthorialNavbar locale={locale} path={`/${locale}/concepts/${concept}`}
-      labels={{ ...nav, open: accessibility.openMenu, skip: accessibility.skipToContent }} />
+  return <AuthorialShell concept={concept} themeLabel={dictionary.common.theme.toggle}
+    navigation={{ locale, path: `/${locale}/concepts/${concept}`, labels: { ...nav, open: accessibility.openMenu, skip: accessibility.skipToContent } }}>
     <ConceptHero concept={concept} dictionary={dictionary} projects={projects} />
     <AuthorialContent dictionary={dictionary} projects={projects} />
   </AuthorialShell>;

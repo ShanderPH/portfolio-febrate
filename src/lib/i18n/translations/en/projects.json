@@ -1,4 +1,5 @@
 {
+  "filterLabel": "Filter projects by category",
   "filters": { "all": "All", "product": "Products", "platform": "Platforms", "automation": "Automation" },
   "sectionLabel": "Projects",
   "title": "What I build",
